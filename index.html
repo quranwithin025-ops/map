@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Root Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe7d8;--paper2:#e4d9c5;--ink:#1d1712;--mute:#7a6a58;--gold:#b0883e;--line:rgba(29,23,18,.18);--lock:#a89a86}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#f6efe2 0%,var(--paper) 55%,var(--paper2) 100%);color:var(--ink);font-family:'EB Garamond',Georgia,serif;min-height:100vh}
+header{text-align:center;padding:28px 16px 6px}
+.brand{letter-spacing:.35em;font-size:13px;color:var(--gold);font-weight:600}
+h1{font-weight:600;font-size:clamp(26px,4vw,40px);margin:8px 0 4px}
+.sub{color:var(--mute);font-style:italic;font-size:17px;margin:0}
+.tabs{display:flex;gap:8px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+.tabs button{font:600 15px 'EB Garamond',serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 16px;border-radius:30px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;max-width:1180px;margin:0 auto;padding:8px 16px 40px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.mapbox{position:relative;background:rgba(255,255,255,.25);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node text.ar{font-family:'Amiri',serif;font-weight:700;fill:var(--ink);transition:fill .2s}
+.node text.tr{font-style:italic;fill:var(--mute);font-size:15px}
+.node circle.halo{transition:r .25s,opacity .25s;opacity:.0}
+.node:hover circle.halo,.node.sel circle.halo{opacity:.35}
+.node.locked text.ar{fill:var(--lock)}
+.edge{stroke:var(--line);stroke-width:1.4;fill:none;transition:stroke .2s,stroke-width .2s}
+.elab{font:600 14px 'EB Garamond',serif;fill:#8a6a2e;paint-order:stroke;stroke:#f3ebdc;stroke-width:4px}
+.edge.hot{stroke:var(--gold);stroke-width:2.6}
+.panel{background:#f8f2e6;border:1px solid var(--line);border-radius:22px;padding:22px 24px;min-height:420px;box-shadow:0 10px 30px rgba(60,40,20,.08)}
+.panel .ep{font:600 13px 'EB Garamond';letter-spacing:.25em;color:var(--gold)}
+.panel .big{font-family:'Amiri',serif;font-size:72px;line-height:1.3;text-align:center;margin:6px 0 0}
+.panel .tl{text-align:center;font-style:italic;color:var(--mute);font-size:19px;margin-top:-6px}
+.panel .q{font-size:24px;font-weight:600;text-align:center;margin:12px 0 14px;line-height:1.2}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.chip{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:15px;background:#fffaf1}
+.chip b{font-family:'Amiri',serif;font-size:18px}
+.verse{border-left:3px solid var(--gold);padding:6px 0 6px 14px;margin:10px 0}
+.verse .arv{font-family:'Amiri',serif;font-size:24px;direction:rtl;text-align:right;line-height:1.8}
+.verse .en{font-style:italic;font-size:17px}
+.verse .ref{font-size:13px;color:var(--mute);letter-spacing:.08em;margin-top:4px}
+.note{font-size:16px;line-height:1.45;margin:10px 0}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+a.watch{display:inline-block;margin-top:14px;background:var(--ink);color:var(--paper);text-decoration:none;padding:10px 18px;border-radius:30px;font-weight:600}
+.empty{color:var(--mute);text-align:center;margin-top:120px;font-style:italic;font-size:18px}
+.legend{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute)}
+.proto{max-width:1180px;margin:0 auto 30px;padding:0 16px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">THE QUR’AN WITHIN</div>
+  <h1>The Root Map</h1>
+  <p class="sub">Every word we have opened, how they connect, and where to watch.<br>Tap the centre: one word is still to come.</p>
+  <div class="tabs"><button class="on" data-s="1">Season 1 · Who are you?</button><button data-s="2">Season 2 · Why are you here?</button></div>
+</header>
+<div class="wrap">
+  <div class="mapbox"><svg id="map" viewBox="0 0 700 620"></svg><div class="legend">Tap a word · solid lines = two words in one verse · dotted = the word at the centre</div></div>
+  <div class="panel" id="panel"><div class="empty">Tap a word on the map.</div></div>
+</div>
+<p class="proto"><a href="https://www.youtube.com/playlist?list=PLVX_oeQ-6qsc" target="_blank" rel="noopener" style="color:inherit">▶ All Season 1 episodes in order</a> · <a href="https://www.youtube.com/@thequranwithin.official?sub_confirmation=1" target="_blank" rel="noopener" style="color:inherit">Subscribe</a><br>Translations: Sahih International. Root data: Quranic Arabic Corpus, Lane’s Lexicon. Sources for each word are shown in its episode.</p>
+<script>
+const YT='https://youtu.be/', PL='https://www.youtube.com/playlist?list=PLVX_oeQ-6qsc';
+const S1=[
+ {id:'aql',ar:'عَقْل',tr:'ʿaql',ep:'EPISODE 1',q:'What if I told you the Qur’an never mentions your brain?',x:350,y:300,
+  chips:['root <b>ع ق ل</b>','49 times','always a verb'],
+  v:{ar:'فَتَكُونَ لَهُمْ قُلُوبٌ يَعْقِلُونَ بِهَا',en:'“…and have hearts by which to reason…”',ref:'AL-ḤAJJ 22:46 · SAHIH INTERNATIONAL'},
+  note:'In the Qur’an, reasoning is something you do, not something you own. And the verse places it in the heart.',src:'Quranic Arabic Corpus · Lane’s Lexicon',link:YT+'sYiuFqx5qV4'},
+ {id:'ins',ar:'إِنْسَان',tr:'insān',ep:'EPISODE 2',q:'Why does the Qur’an link forgetting to blindness?',x:170,y:160,
+  chips:['nisyān · forgetting','20:124–126'],
+  v:{ar:'فَنَسِيَ وَلَمْ نَجِدْ لَهُ عَزْمًا',en:'“…but he forgot; and We found not in him determination.”',ref:'ṬĀ HĀ 20:115 · SAHIH INTERNATIONAL'},
+  note:'One reading links insān, the human, to forgetting. The etymology is debated, and the episode says so.',src:'Lane’s Lexicon',link:YT+'--uAaeDLKJA'},
+ {id:'fit',ar:'فِطْرَة',tr:'fiṭrah',ep:'EPISODE 3',q:'What did you know before anyone taught you?',x:530,y:150,
+  chips:['root <b>ف ط ر</b>','to split, to break open'],
+  v:{ar:'فِطْرَتَ ٱللَّهِ ٱلَّتِى فَطَرَ ٱلنَّاسَ عَلَيْهَا',en:'“…the fiṭrah of Allāh upon which He has created [all] people.”',ref:'AR-RŪM 30:30 · SAHIH INTERNATIONAL'},
+  note:'In Arabic, to create and to break open share three letters.',src:'Lane’s Lexicon',link:YT+'6kXziGWCBcE'},
+ {id:'bas',ar:'بَشَر',tr:'bashar',ep:'EPISODE 4',q:'Why does “good news” come from the word for skin?',x:110,y:330,
+  chips:['bushrā · good news','basharah · skin'],
+  v:{ar:'لَوَّاحَةٌ لِّلْبَشَرِ',en:'“Blackening the skins.”',ref:'AL-MUDDATHTHIR 74:29 · SAHIH INTERNATIONAL'},
+  note:'Good news shows first on the face: the skin. The same root names the human being.',src:'Lane’s Lexicon',link:YT+'u9sbKKH5Wxc'},
+ {id:'nfs',ar:'نَفْس',tr:'nafs',ep:'EPISODE 5',q:'Which of these 3 voices is in your head?',x:200,y:480,
+  chips:['ammārah','lawwāmah','muṭmaʾinnah'],
+  v:{ar:'وَلَآ أُقْسِمُ بِٱلنَّفْسِ ٱللَّوَّامَةِ',en:'“And I swear by the reproaching soul.”',ref:'AL-QIYĀMAH 75:2 · SAHIH INTERNATIONAL'},
+  note:'The voice that blames you at 2 a.m. has a name in the Qur’an.',src:'Sahih International',link:YT+'JvFk7mg3CS8'},
+ {id:'qlb',ar:'قَلْب',tr:'qalb',ep:'EPISODE 6',q:'In the Qur’an, your heart is “the one that turns”',x:350,y:470,
+  chips:['root <b>ق ل ب</b>','to turn'],
+  v:{ar:'أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ',en:'“Unquestionably, by the remembrance of Allāh hearts are assured.”',ref:'AR-RAʿD 13:28 · SAHIH INTERNATIONAL'},
+  note:'The Arabic word for heart comes from a root that means “to turn”.',src:'Lane’s Lexicon',link:YT+'oAPxebhwLBY'},
+ {id:'ruh',ar:'رُوح',tr:'rūḥ',ep:'EPISODE 7',q:'What was breathed into you?',x:560,y:330,
+  chips:['rīḥ · scent, wind','rawḥ · relief'],
+  v:{ar:'ثُمَّ سَوَّىٰهُ وَنَفَخَ فِيهِ مِن رُّوحِهِۦ',en:'“Then He proportioned him and breathed into him from His [created] soul…”',ref:'AS-SAJDAH 32:9 · SAHIH INTERNATIONAL'},
+  note:'Spirit, scent and relief share the same three letters.',src:'Ibn Kathīr · az-Zamakhsharī',link:YT+'A50bFpjZA_0'},
+ {id:'sdr',ar:'صَدْر',tr:'ṣadr',ep:'EPISODE 8',q:'Why does your chest feel tight?',x:500,y:500,
+  chips:['sharḥ · to open, to explain'],
+  v:{ar:'رَبِّ ٱشْرَحْ لِى صَدْرِى',en:'“My Lord, expand for me my breast [with assurance].”',ref:'ṬĀ HĀ 20:25 · SAHIH INTERNATIONAL'},
+  note:'In Arabic, to explain is to open. And so is your chest.',src:'Lane’s Lexicon',link:YT+'EOPJSWNoeOs'},
+ {id:'lsn',ar:'لِسَان',tr:'lisān',ep:'EPISODE 9',q:'What will your tongue say about you?',x:620,y:440,
+  chips:['tongue','language','reputation'],
+  v:{ar:'وَٱجْعَل لِّى لِسَانَ صِدْقٍ فِى ٱلْءَاخِرِينَ',en:'“And grant me a mention [i.e., reputation] of honor among later generations.”',ref:'ASH-SHUʿARĀʾ 26:84 · SAHIH INTERNATIONAL'},
+  note:'One word for your tongue, your language, and what people say about you after you are gone.',src:'Ibn Fāris · Ibn Kathīr',link:YT+'MLRLLXRZjmE'},
+ {id:'abd',ar:'؟',tr:'Monday',ep:'EPISODE 10 · MONDAY 14 DECEMBER',q:'What does Allah call you?',x:350,y:130,center:true,locked:true}
+];
+// edges: words that meet in one verse (as shown in the episodes / finale)
+const E1=[['aql','qlb','22:46'],['qlb','sdr','22:46'],['sdr','lsn','20:25–28'],['lsn','qlb','48:11'],['abd','nfs','—'],['ins','nfs','50:16'],['bas','ruh','38:71–72',190],['abd','aql','—'],['abd','fit','—'],['abd','ruh','—'],['abd','bas','—'],['abd','ins','—'],['abd','qlb','—'],['abd','sdr','—'],['abd','lsn','—']];
+// Season 2: only questions are public until each episode is out (channel rule)
+const Q2=['Were you made for nothing?','Did you make a promise you don’t remember?','What did the mountains refuse to carry?','Are you the owner, or the one who came after?','Why does good fortune test you too?','Why is this world called “the near one”?','What is left of you, except your effort?','Why did He make you so different?','Why does gratitude make things grow?','Where does it all return?'];
+const S2=Q2.map((q,i)=>{const a=-Math.PI/2+i*2*Math.PI/10;return{id:'s'+i,ar:'؟',tr:'Episode '+(i+1),q,x:350+230*Math.cos(a),y:320+230*Math.sin(a),locked:true}});
+const svg=document.getElementById('map'), panel=document.getElementById('panel');
+let season=1, sel=null;
+function draw(){
+  svg.innerHTML='';
+  const N=season===1?S1:S2, E=season===1?E1:S2.map((n,i)=>[n.id,S2[(i+1)%10].id,'']);
+  const by=Object.fromEntries(N.map(n=>[n.id,n]));
+  E.forEach(([a,b,r,cv])=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');const A=by[a],B=by[b];const mx=(A.x+B.x)/2,my=(A.y+B.y)/2+(cv||-20);p.setAttribute('d',`M${A.x},${A.y} Q${mx},${my} ${B.x},${B.y}`);p.setAttribute('class','edge');p.dataset.a=a;p.dataset.b=b;if(r==='—')p.style.strokeDasharray='3 6';p.dataset.r=r;p.dataset.mx=(A.x+2*mx+B.x)/4;p.dataset.my=(A.y+2*my+B.y)/4;svg.appendChild(p)});
+  N.forEach(n=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','node'+(n.locked?' locked':'')+(sel===n.id?' sel':''));g.setAttribute('transform',`translate(${n.x},${n.y})`);
+   g.innerHTML=`<circle class="halo" r="${n.center?62:48}" fill="#b0883e"/><circle r="${n.center?50:38}" fill="#f8f2e6" stroke="${n.center?'#b0883e':'rgba(29,23,18,.35)'}" stroke-width="${n.center?3:1.5}"/><text class="ar" text-anchor="middle" y="${n.center?14:11}" font-size="${n.center?40:32}">${n.ar}</text><text class="tr" text-anchor="middle" y="${n.center?76:62}">${n.tr}</text>`;
+   g.onclick=()=>show(n);svg.appendChild(g)});
+}
+function show(n){
+  sel=n.id; draw();
+  document.querySelectorAll('.edge').forEach(e=>{const h=e.dataset.a===n.id||e.dataset.b===n.id;e.classList.toggle('hot',h);if(h&&e.dataset.r&&e.dataset.r!=='—'){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',e.dataset.mx);t.setAttribute('y',+e.dataset.my+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','elab');t.textContent=e.dataset.r;svg.appendChild(t)}});
+  if(n.locked&&n.id==='abd'){panel.innerHTML=`<div class="ep">${n.ep}</div><div class="big" style="color:#b0883e">؟</div><div class="q">${n.q}</div><p class="note" style="text-align:center">One word sits at the centre and holds all the others together. It is revealed on Monday.</p><a class="watch" href="https://www.youtube.com/@thequranwithin.official?sub_confirmation=1" target="_blank" rel="noopener">Subscribe so you don’t miss it</a>`;return}
+  if(n.locked){panel.innerHTML=`<div class="ep">SEASON 2 · ${n.tr.toUpperCase()}</div><div class="big" style="color:#a89a86">؟</div><div class="q">${n.q}</div><p class="note" style="text-align:center">The word is revealed when the episode comes out.</p>`;return}
+  panel.innerHTML=`<div class="ep">${n.ep}</div><div class="big">${n.ar}</div><div class="tl">${n.tr}</div><div class="q">${n.q}</div>
+  <div class="row">${n.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+  <div class="verse"><div class="arv">${n.v.ar}</div><div class="en">${n.v.en}</div><div class="ref">${n.v.ref}</div></div>
+  <p class="note">${n.note}</p><div class="src">Sources: ${n.src}</div><a class="watch" href="${n.link}" target="_blank" rel="noopener">▶ Watch the episode</a>`;
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');season=+b.dataset.s;sel=null;panel.innerHTML='<div class="empty">Tap a word on the map.</div>';draw()});
+draw();
+</script>
+</body>
+</html>
