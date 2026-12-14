@@ -53,7 +53,7 @@ a.watch{display:inline-block;margin-top:14px;background:var(--ink);color:var(--p
 <header>
   <div class="brand">THE QUR’AN WITHIN</div>
   <h1>The Root Map</h1>
-  <p class="sub">Every word we have opened, how they connect, and where to watch.<br>Tap the centre: one word is still to come.</p>
+  <p class="sub">Every word we have opened, how they connect, and where to watch.</p>
   <div class="tabs"><button class="on" data-s="1">Season 1 · Who are you?</button><button data-s="2" disabled style="opacity:.55;cursor:default">Season 2 · coming soon</button></div>
 </header>
 <div class="wrap">
@@ -100,10 +100,13 @@ const S1=[
   chips:['tongue','language','reputation'],
   v:{ar:'وَٱجْعَل لِّى لِسَانَ صِدْقٍ فِى ٱلْءَاخِرِينَ',en:'“And grant me a mention [i.e., reputation] of honor among later generations.”',ref:'ASH-SHUʿARĀʾ 26:84 · SAHIH INTERNATIONAL'},
   note:'One word for your tongue, your language, and what people say about you after you are gone.',src:'Ibn Fāris · Ibn Kathīr',link:YT+'MLRLLXRZjmE'},
- {id:'abd',ar:'؟',tr:'Monday',ep:'EPISODE 10 · MONDAY 14 DECEMBER',q:'What does Allah call you?',x:350,y:130,center:true,locked:true}
+ {id:'abd',ar:'عَبْد',tr:'ʿabd',ep:'EPISODE 10',q:'What does Allah call you?',x:350,y:130,center:true,
+  chips:['the word at the centre'],
+  v:{ar:'سُبْحَـٰنَ ٱلَّذِىٓ أَسْرَىٰ بِعَبْدِهِۦ لَيْلًا',en:'“Exalted is He who took His Servant by night…”',ref:'AL-ISRĀʾ 17:1 · SAHIH INTERNATIONAL'},
+  note:'On the greatest night, the Qur’an chose one word. It is the word that holds the season together.',src:'al-Qurṭubī on 17:1',link:YT+'3OSLMgTTDNM'}
 ];
 // edges: words that meet in one verse (as shown in the episodes / finale)
-const E1=[['aql','qlb','22:46'],['qlb','sdr','22:46'],['sdr','lsn','20:25–28'],['lsn','qlb','48:11'],['abd','nfs','—'],['ins','nfs','50:16'],['bas','ruh','38:71–72',190],['abd','aql','—'],['abd','fit','—'],['abd','ruh','—'],['abd','bas','—'],['abd','ins','—'],['abd','qlb','—'],['abd','sdr','—'],['abd','lsn','—']];
+const E1=[['aql','qlb','22:46'],['qlb','sdr','22:46'],['sdr','lsn','20:25–28'],['lsn','qlb','48:11'],['nfs','abd','89:27–30'],['ins','nfs','50:16'],['bas','ruh','38:71–72',190],['abd','aql','—'],['abd','fit','—'],['abd','ruh','—'],['abd','bas','—'],['abd','ins','—'],['abd','qlb','—'],['abd','sdr','—'],['abd','lsn','—']];
 // Season 2: only questions are public until each episode is out (channel rule)
 const Q2=['Were you made for nothing?','Did you make a promise you don’t remember?','What did the mountains refuse to carry?','Are you the owner, or the one who came after?','Why does good fortune test you too?','Why is this world called “the near one”?','What is left of you, except your effort?','Why did He make you so different?','Why does gratitude make things grow?','Where does it all return?'];
 const S2=Q2.map((q,i)=>{const a=-Math.PI/2+i*2*Math.PI/10;return{id:'s'+i,ar:'؟',tr:'Episode '+(i+1),q,x:350+230*Math.cos(a),y:320+230*Math.sin(a),locked:true}});
